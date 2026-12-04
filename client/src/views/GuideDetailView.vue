@@ -5,6 +5,7 @@ import { useQuery } from '@urql/vue'
 import { graphql } from '../gql'
 import NoticeList from '../components/NoticeList.vue'
 import { formatDifficulty } from '../lib/format'
+import { heroSrc, heroSrcset } from '../lib/images'
 
 // Detaljvyn: frågan tar en variabel ($slug) i stället för att klistra in adressen i strängen.
 // Codegen genererar typen för variablerna också – skicka fel typ, och typecheck säger ifrån.
@@ -50,7 +51,11 @@ const { data, fetching, error } = useQuery({ query: GuideDocument, variables })
     <img
       v-if="data.guide.heroImage"
       class="hero-img"
-      :src="`/bilder/${data.guide.heroImage}`"
+      :src="heroSrc(data.guide.heroImage)"
+      :srcset="heroSrcset(data.guide.heroImage)"
+      sizes="100vw"
+      width="800"
+      height="533"
       alt=""
     />
     <h1>{{ data.guide.title }}</h1>
@@ -76,6 +81,7 @@ const { data, fetching, error } = useQuery({ query: GuideDocument, variables })
 }
 .hero-img {
   width: 100%;
+  height: auto;
   border-radius: 6px;
   margin-bottom: 12px;
 }

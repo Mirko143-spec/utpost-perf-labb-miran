@@ -5,6 +5,7 @@ import { graphql } from '../gql'
 import { useAuthStore } from '../stores/auth'
 import NoticeList from '../components/NoticeList.vue'
 import { formatDifficulty } from '../lib/format'
+import { heroSrc, heroSrcset } from '../lib/images'
 
 // Startsidan: EN fråga som ber om exakt de fält mallen nedan visar (skuld 6).
 // M5: frågan skrivs i graphql(`…`) så att codegen ser den. Typen på svaret genereras ur schemat –
@@ -94,7 +95,15 @@ const { data, fetching, error } = useQuery({ query: HomeDocument, variables, req
     <h2>Populärast just nu</h2>
     <ul class="cards">
       <li v-for="g in data.popularGuides" :key="g.slug">
-        <img v-if="g.heroImage" :src="`/bilder/${g.heroImage}`" alt="" />
+        <img
+          v-if="g.heroImage"
+          :src="heroSrc(g.heroImage)"
+          :srcset="heroSrcset(g.heroImage)"
+          sizes="(max-width: 600px) 50vw, 200px"
+          width="400"
+          height="267"
+          alt=""
+        />
         <RouterLink :to="`/guider/${g.slug}`">{{ g.title }}</RouterLink>
         <span class="muted"> {{ g.region }}</span>
       </li>
@@ -139,6 +148,7 @@ const { data, fetching, error } = useQuery({ query: HomeDocument, variables, req
 }
 .cards img {
   width: 100%;
+  height: auto;
   border-radius: 4px;
   display: block;
 }
