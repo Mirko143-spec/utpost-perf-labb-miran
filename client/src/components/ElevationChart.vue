@@ -1,6 +1,26 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref } from 'vue'
-import Chart from 'chart.js/auto'
+import {
+  Chart,
+  LineController,
+  LineElement,
+  PointElement,
+  LinearScale,
+  CategoryScale,
+  Filler,
+  Tooltip,
+} from 'chart.js'
+
+// M10: bara det en linjegraf med fyllnad behöver – chart.js/auto drar in alla diagramtyper.
+Chart.register(
+  LineController,
+  LineElement,
+  PointElement,
+  LinearScale,
+  CategoryScale,
+  Filler,
+  Tooltip,
+)
 
 // Höjdprofilen för en tur: höjd över havet för varje mätpunkt, i den ordning de spelades in.
 const props = defineProps<{ labels: string[]; elevations: (number | null)[] }>()
