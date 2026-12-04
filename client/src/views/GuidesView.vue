@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
-import _ from 'lodash'
 import type { Guide } from '@utpost/shared'
 import { get } from '../api'
 import GuideCard from '../components/GuideCard.vue'
@@ -32,7 +31,8 @@ const visible = computed(() => {
       )
     : guides.value
   // Listan visas per landskap, och i bokstavsordning inom varje landskap
-  return _.orderBy(hits, ['region', 'title'])
+  const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
+  return [...hits].sort((a, b) => cmp(a.region, b.region) || cmp(a.title, b.title))
 })
 </script>
 
